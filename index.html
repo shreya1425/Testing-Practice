@@ -1,0 +1,679 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Horizon Stays — GTM/GA Practice Site</title>
+
+  <!-- ================================================
+    GTM / GA PRACTICE PLACEHOLDERS
+    Replace GTM-XXXXXXX with your GTM container ID
+    Replace G-XXXXXXXXXX with your GA4 Measurement ID
+  ================================================ -->
+
+ 
+<!-- Google Tag Manager -->
+<script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
+new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
+j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
+'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
+})(window,document,'script','dataLayer','GTM-PBTGFTR6');</script>
+<!-- End Google Tag Manager -->
+  
+
+  <!-- GA4 (direct — only if NOT using GTM for GA) -->
+  <!-- <script async src="https://www.googletagmanager.com/gtag/js?id=G-XXXXXXXXXX"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+    gtag('config', 'G-XXXXXXXXXX');
+  </script> -->
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@300;400;600&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --cream: #F5F0E8;
+      --ink: #1A1714;
+      --sand: #C9B89A;
+      --rust: #B85C38;
+      --mist: #E8E2D9;
+      --accent: #8B4513;
+      --white: #FDFBF8;
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: 'DM Sans', sans-serif;
+      background: var(--cream);
+      color: var(--ink);
+      font-weight: 300;
+      overflow-x: hidden;
+    }
+
+    /* ── NAV ── */
+    nav {
+      position: fixed; top: 0; width: 100%; z-index: 100;
+      background: rgba(245,240,232,0.92);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--sand);
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 0 4rem; height: 64px;
+    }
+    .logo {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.6rem; font-weight: 600; letter-spacing: 0.03em;
+      color: var(--ink);
+    }
+    .logo span { color: var(--rust); }
+    .nav-links { display: flex; gap: 2.5rem; list-style: none; }
+    .nav-links a {
+      font-size: 0.85rem; letter-spacing: 0.08em; text-transform: uppercase;
+      text-decoration: none; color: var(--ink); font-weight: 400;
+      transition: color .2s;
+    }
+    .nav-links a:hover { color: var(--rust); }
+    .nav-cta {
+      background: var(--ink); color: var(--cream) !important;
+      padding: 0.5rem 1.25rem; border-radius: 2px;
+      transition: background .2s !important;
+    }
+    .nav-cta:hover { background: var(--rust) !important; color: var(--cream) !important; }
+
+    /* ── HERO ── */
+    .hero {
+      min-height: 100vh;
+      display: flex; align-items: center; justify-content: center;
+      text-align: center;
+      background:
+        linear-gradient(160deg, rgba(139,69,19,0.06) 0%, transparent 60%),
+        radial-gradient(ellipse at 80% 20%, rgba(201,184,154,0.3) 0%, transparent 50%),
+        var(--cream);
+      padding: 0 2rem;
+    }
+    .hero-inner { max-width: 760px; animation: fadeUp 1s ease both; }
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(32px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+    .hero-tag {
+      display: inline-block; font-size: 0.7rem; letter-spacing: 0.2em;
+      text-transform: uppercase; color: var(--rust); border: 1px solid var(--rust);
+      padding: 0.3rem 0.9rem; margin-bottom: 1.5rem; border-radius: 2px;
+    }
+    .hero h1 {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: clamp(3rem, 8vw, 5.5rem); font-weight: 300; line-height: 1.05;
+      margin-bottom: 1.25rem;
+    }
+    .hero h1 em { font-style: italic; color: var(--rust); }
+    .hero p { font-size: 1.1rem; line-height: 1.7; color: #5a5047; max-width: 520px; margin: 0 auto 2.5rem; }
+    .btn-group { display: flex; gap: 1rem; justify-content: center; flex-wrap: wrap; }
+
+    /* ── BUTTONS (trackable events) ── */
+    .btn {
+      display: inline-block; padding: 0.85rem 2rem;
+      font-family: 'DM Sans', sans-serif; font-size: 0.875rem;
+      font-weight: 500; letter-spacing: 0.05em; text-transform: uppercase;
+      cursor: pointer; border: none; border-radius: 2px;
+      transition: transform .15s, box-shadow .15s, background .2s;
+      text-decoration: none;
+    }
+    .btn:hover { transform: translateY(-2px); box-shadow: 0 8px 24px rgba(0,0,0,0.12); }
+    .btn:active { transform: translateY(0); }
+    .btn-primary { background: var(--rust); color: var(--white); }
+    .btn-secondary { background: transparent; color: var(--ink); border: 1.5px solid var(--ink); }
+    .btn-secondary:hover { background: var(--ink); color: var(--white); }
+    .btn-ghost { background: var(--sand); color: var(--ink); }
+
+    /* ── SECTIONS ── */
+    section { padding: 6rem 2rem; }
+    .section-label {
+      font-size: 0.68rem; letter-spacing: 0.2em; text-transform: uppercase;
+      color: var(--rust); margin-bottom: 0.5rem;
+    }
+    .section-title {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: clamp(2rem, 5vw, 3.2rem); font-weight: 300; margin-bottom: 1rem;
+    }
+    .section-sub { color: #6b5f55; line-height: 1.7; max-width: 520px; }
+    .container { max-width: 1160px; margin: 0 auto; }
+
+    /* ── PROPERTIES ── */
+    #properties { background: var(--white); }
+    .properties-header { text-align: center; margin-bottom: 3.5rem; }
+    .properties-header .section-sub { margin: 0 auto; }
+    .cards {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 2rem;
+    }
+    .card {
+      background: var(--cream); border-radius: 4px; overflow: hidden;
+      transition: transform .2s, box-shadow .2s;
+    }
+    .card:hover { transform: translateY(-6px); box-shadow: 0 20px 48px rgba(0,0,0,0.1); }
+    .card-img {
+      height: 220px;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 4rem;
+      position: relative; overflow: hidden;
+    }
+    .card-img-ocean { background: linear-gradient(135deg, #B7D4E8 0%, #7AAFC8 100%); }
+    .card-img-mountain { background: linear-gradient(135deg, #C8D5B9 0%, #8D9F7A 100%); }
+    .card-img-desert { background: linear-gradient(135deg, #E8C99A 0%, #C4945A 100%); }
+    .card-body { padding: 1.5rem; }
+    .card-location {
+      font-size: 0.7rem; text-transform: uppercase; letter-spacing: 0.15em;
+      color: var(--rust); margin-bottom: 0.35rem;
+    }
+    .card-title { font-family: 'Cormorant Garamond', serif; font-size: 1.5rem; margin-bottom: 0.5rem; }
+    .card-desc { font-size: 0.875rem; color: #6b5f55; line-height: 1.6; margin-bottom: 1.25rem; }
+    .card-footer { display: flex; align-items: center; justify-content: space-between; }
+    .card-price { font-weight: 500; font-size: 0.95rem; }
+    .card-price span { font-size: 0.75rem; color: #8a7f76; font-weight: 300; }
+
+    /* ── BOOKING ── */
+    #booking { background: var(--ink); color: var(--cream); }
+    .booking-inner {
+      display: grid; grid-template-columns: 1fr 1fr; gap: 4rem; align-items: center;
+    }
+    .booking-inner .section-title { color: var(--cream); }
+    .booking-inner .section-sub { color: #b0a89e; }
+    .booking-inner .section-label { color: var(--sand); }
+    .booking-form { display: flex; flex-direction: column; gap: 1rem; }
+    .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
+    .form-group { display: flex; flex-direction: column; gap: 0.4rem; }
+    .form-group label {
+      font-size: 0.75rem; text-transform: uppercase; letter-spacing: 0.1em; color: var(--sand);
+    }
+    .form-group input, .form-group select {
+      background: rgba(255,255,255,0.06); border: 1px solid rgba(255,255,255,0.15);
+      color: var(--cream); padding: 0.75rem 1rem; border-radius: 2px;
+      font-family: 'DM Sans', sans-serif; font-size: 0.9rem;
+      transition: border-color .2s;
+      appearance: none;
+    }
+    .form-group input:focus, .form-group select:focus {
+      outline: none; border-color: var(--sand);
+    }
+    .form-group input::placeholder { color: rgba(245,240,232,0.35); }
+    .form-group select option { background: var(--ink); }
+
+    /* ── AMENITIES ── */
+    #amenities { background: var(--mist); }
+    .amenities-grid {
+      display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 1.5rem; margin-top: 3rem;
+    }
+    .amenity-card {
+      background: var(--white); padding: 2rem 1.5rem; border-radius: 4px;
+      text-align: center; transition: transform .2s, box-shadow .2s;
+      cursor: pointer;
+    }
+    .amenity-card:hover { transform: translateY(-4px); box-shadow: 0 12px 32px rgba(0,0,0,0.08); }
+    .amenity-icon { font-size: 2.5rem; margin-bottom: 1rem; }
+    .amenity-name { font-family: 'Cormorant Garamond', serif; font-size: 1.2rem; margin-bottom: 0.4rem; }
+    .amenity-desc { font-size: 0.8rem; color: #8a7f76; line-height: 1.5; }
+
+    /* ── CONTACT ── */
+    #contact { background: var(--cream); }
+    .contact-inner { display: grid; grid-template-columns: 1fr 1fr; gap: 4rem; align-items: start; }
+    .contact-actions { display: flex; flex-direction: column; gap: 1rem; margin-top: 2rem; }
+    .contact-actions .btn { text-align: center; }
+    .contact-info-items { display: flex; flex-direction: column; gap: 1.5rem; margin-top: 2rem; }
+    .contact-info-item { display: flex; gap: 1rem; align-items: flex-start; }
+    .ci-icon { font-size: 1.4rem; flex-shrink: 0; }
+    .ci-label { font-size: 0.7rem; text-transform: uppercase; letter-spacing: 0.15em; color: var(--rust); }
+    .ci-value { font-size: 0.95rem; margin-top: 0.1rem; }
+
+    /* ── NEWSLETTER ── */
+    #newsletter {
+      background: var(--rust); color: var(--white);
+      text-align: center; padding: 5rem 2rem;
+    }
+    #newsletter .section-title { color: var(--white); font-size: clamp(1.8rem, 4vw, 2.8rem); margin-bottom: 1rem; }
+    #newsletter p { color: rgba(255,255,255,0.8); margin-bottom: 2rem; }
+    .newsletter-form { display: flex; gap: 0.75rem; justify-content: center; flex-wrap: wrap; }
+    .newsletter-form input {
+      padding: 0.85rem 1.5rem; border: none; border-radius: 2px;
+      font-family: 'DM Sans', sans-serif; font-size: 0.9rem;
+      width: 320px; max-width: 100%;
+    }
+    .newsletter-form input:focus { outline: 2px solid rgba(255,255,255,0.5); }
+    .newsletter-form .btn { background: var(--ink); color: var(--white); }
+    .newsletter-form .btn:hover { background: #2d2622; }
+
+    /* ── FOOTER ── */
+    footer {
+      background: var(--ink); color: rgba(245,240,232,0.6);
+      padding: 3rem 2rem; text-align: center;
+      font-size: 0.85rem; line-height: 1.8;
+    }
+    footer strong { color: var(--cream); font-weight: 500; }
+
+    /* ── GTM DEBUG PANEL ── */
+    #gtm-debug {
+      position: fixed; bottom: 1rem; right: 1rem; z-index: 9999;
+      background: rgba(26,23,20,0.92); color: #a8d8a8;
+      border: 1px solid #3a5a3a; border-radius: 6px;
+      width: 320px; font-family: monospace; font-size: 0.75rem;
+      box-shadow: 0 8px 32px rgba(0,0,0,0.4);
+      overflow: hidden;
+    }
+    #gtm-debug-header {
+      background: #2a3a2a; padding: 0.5rem 1rem;
+      display: flex; justify-content: space-between; align-items: center;
+      cursor: pointer; user-select: none;
+    }
+    #gtm-debug-header span { color: #c8f5c8; font-weight: bold; }
+    #gtm-debug-body { padding: 0.75rem 1rem; max-height: 240px; overflow-y: auto; }
+    #gtm-debug-body::-webkit-scrollbar { width: 4px; }
+    #gtm-debug-body::-webkit-scrollbar-thumb { background: #3a5a3a; }
+    .dl-event { border-bottom: 1px solid #2a3a2a; padding: 0.4rem 0; }
+    .dl-event:last-child { border-bottom: none; }
+    .dl-event .ev-name { color: #90ee90; }
+    .dl-event .ev-detail { color: #80c080; font-size: 0.7rem; }
+    #gtm-badge {
+      display: inline-block; padding: 0.2rem 0.5rem;
+      background: #2a5a2a; border-radius: 3px; margin-bottom: 4px;
+    }
+
+    /* ── TOAST ── */
+    #toast {
+      position: fixed; bottom: 1rem; left: 50%; transform: translateX(-50%);
+      background: var(--ink); color: var(--cream);
+      padding: 0.75rem 1.5rem; border-radius: 4px; font-size: 0.85rem;
+      opacity: 0; transition: opacity .3s; pointer-events: none; z-index: 10000;
+      white-space: nowrap;
+    }
+    #toast.show { opacity: 1; }
+
+    @media (max-width: 768px) {
+      nav { padding: 0 1.5rem; }
+      .nav-links { display: none; }
+      .booking-inner, .contact-inner { grid-template-columns: 1fr; gap: 2rem; }
+      .form-row { grid-template-columns: 1fr; }
+      #gtm-debug { width: 90%; right: 5%; }
+    }
+  </style>
+</head>
+<body>
+<!-- Google Tag Manager (noscript) -->
+<noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-PBTGFTR6"
+height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
+<!-- End Google Tag Manager (noscript) -->
+<!-- Google Tag Manager (noscript) -->
+
+
+<!-- ── NAV ── -->
+<nav>
+  <div class="logo">Horizon<span>Stays</span></div>
+  <ul class="nav-links">
+    <li><a href="#properties" onclick="pushEvent('nav_click',{link:'Properties'})">Properties</a></li>
+    <li><a href="#amenities" onclick="pushEvent('nav_click',{link:'Amenities'})">Amenities</a></li>
+    <li><a href="#contact" onclick="pushEvent('nav_click',{link:'Contact'})">Contact</a></li>
+    <li><a href="#booking" class="nav-cta" onclick="pushEvent('nav_click',{link:'Book Now'})">Book Now</a></li>
+  </ul>
+</nav>
+
+<!-- ── HERO ── -->
+<section class="hero" id="home">
+  <div class="hero-inner">
+    <div class="hero-tag">Luxury Retreat Escapes</div>
+    <h1>Where you <em>belong</em><br>is somewhere beautiful</h1>
+    <p>Handpicked properties across the world's most breathtaking destinations. Book your stay and leave the ordinary behind.</p>
+    <div class="btn-group">
+      <button class="btn btn-primary"
+        onclick="pushEvent('cta_click',{button:'Explore Stays',location:'hero'});scrollTo('properties')">
+        Explore Stays
+      </button>
+      <button class="btn btn-secondary"
+        onclick="pushEvent('cta_click',{button:'Book a Call',location:'hero'});showToast('📞 Booking a call…')">
+        Book a Call
+      </button>
+    </div>
+  </div>
+</section>
+
+<!-- ── PROPERTIES ── -->
+<section id="properties">
+  <div class="container">
+    <div class="properties-header">
+      <p class="section-label">Our Properties</p>
+      <h2 class="section-title">Curated escapes for every soul</h2>
+      <p class="section-sub">From coastal hideaways to alpine retreats — every property is personally inspected and thoughtfully prepared.</p>
+    </div>
+    <div class="cards">
+      <div class="card" onclick="pushEvent('property_click',{name:'The Driftwood House',location:'Malibu'})">
+        <div class="card-img card-img-ocean">🏖️</div>
+        <div class="card-body">
+          <p class="card-location">Malibu, California</p>
+          <h3 class="card-title">The Driftwood House</h3>
+          <p class="card-desc">Floor-to-ceiling ocean views, private deck, and a driftwood-lined path to the shore.</p>
+          <div class="card-footer">
+            <div class="card-price">$480 <span>/ night</span></div>
+            <button class="btn btn-primary" style="padding:0.55rem 1.25rem;font-size:0.8rem"
+              onclick="event.stopPropagation();pushEvent('book_click',{property:'The Driftwood House',price:480});scrollTo('booking')">
+              Book
+            </button>
+          </div>
+        </div>
+      </div>
+      <div class="card" onclick="pushEvent('property_click',{name:'Cedar Peak Lodge',location:'Aspen'})">
+        <div class="card-img card-img-mountain">🏔️</div>
+        <div class="card-body">
+          <p class="card-location">Aspen, Colorado</p>
+          <h3 class="card-title">Cedar Peak Lodge</h3>
+          <p class="card-desc">Ski-in/ski-out access with a stone fireplace, hot tub, and panoramic mountain views.</p>
+          <div class="card-footer">
+            <div class="card-price">$620 <span>/ night</span></div>
+            <button class="btn btn-primary" style="padding:0.55rem 1.25rem;font-size:0.8rem"
+              onclick="event.stopPropagation();pushEvent('book_click',{property:'Cedar Peak Lodge',price:620});scrollTo('booking')">
+              Book
+            </button>
+          </div>
+        </div>
+      </div>
+      <div class="card" onclick="pushEvent('property_click',{name:'Amber Dunes Villa',location:'Sedona'})">
+        <div class="card-img card-img-desert">🌵</div>
+        <div class="card-body">
+          <p class="card-location">Sedona, Arizona</p>
+          <h3 class="card-title">Amber Dunes Villa</h3>
+          <p class="card-desc">Terracotta walls, infinity pool, and unforgettable red rock sunset views.</p>
+          <div class="card-footer">
+            <div class="card-price">$395 <span>/ night</span></div>
+            <button class="btn btn-primary" style="padding:0.55rem 1.25rem;font-size:0.8rem"
+              onclick="event.stopPropagation();pushEvent('book_click',{property:'Amber Dunes Villa',price:395});scrollTo('booking')">
+              Book
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ── BOOKING ── -->
+<section id="booking">
+  <div class="container booking-inner">
+    <div>
+      <p class="section-label">Reserve Your Escape</p>
+      <h2 class="section-title">Book your stay in minutes</h2>
+      <p class="section-sub" style="color:#b0a89e">Choose your dates, property, and number of guests. We handle everything else.</p>
+    </div>
+    <form class="booking-form" onsubmit="handleBookingSubmit(event)">
+      <div class="form-group">
+        <label>Property</label>
+        <select id="b-property" onchange="pushEvent('form_interact',{field:'property',value:this.value})">
+          <option value="">Select a property…</option>
+          <option value="driftwood">The Driftwood House — Malibu</option>
+          <option value="cedar">Cedar Peak Lodge — Aspen</option>
+          <option value="amber">Amber Dunes Villa — Sedona</option>
+        </select>
+      </div>
+      <div class="form-row">
+        <div class="form-group">
+          <label>Check-in</label>
+          <input type="date" id="b-checkin" onchange="pushEvent('form_interact',{field:'check_in',value:this.value})">
+        </div>
+        <div class="form-group">
+          <label>Check-out</label>
+          <input type="date" id="b-checkout" onchange="pushEvent('form_interact',{field:'check_out',value:this.value})">
+        </div>
+      </div>
+      <div class="form-row">
+        <div class="form-group">
+          <label>Guests</label>
+          <select id="b-guests" onchange="pushEvent('form_interact',{field:'guests',value:this.value})">
+            <option value="1">1 guest</option>
+            <option value="2">2 guests</option>
+            <option value="4">3–4 guests</option>
+            <option value="6">5–6 guests</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label>Your Name</label>
+          <input type="text" id="b-name" placeholder="Jane Smith" onfocus="pushEvent('form_interact',{field:'name',action:'focus'})">
+        </div>
+      </div>
+      <div class="form-group">
+        <label>Email</label>
+        <input type="email" id="b-email" placeholder="jane@email.com" onfocus="pushEvent('form_interact',{field:'email',action:'focus'})">
+      </div>
+      <button type="submit" class="btn btn-primary" style="margin-top:0.5rem">
+        Confirm Booking
+      </button>
+    </form>
+  </div>
+</section>
+
+<!-- ── AMENITIES ── -->
+<section id="amenities">
+  <div class="container">
+    <p class="section-label">What's Included</p>
+    <h2 class="section-title">Everything you need, nothing you don't</h2>
+    <div class="amenities-grid">
+      <div class="amenity-card" onclick="pushEvent('amenity_click',{amenity:'Private Pool'})">
+        <div class="amenity-icon">🏊</div>
+        <div class="amenity-name">Private Pool</div>
+        <div class="amenity-desc">Heated pools available at select properties year-round.</div>
+      </div>
+      <div class="amenity-card" onclick="pushEvent('amenity_click',{amenity:'Chef Service'})">
+        <div class="amenity-icon">👨‍🍳</div>
+        <div class="amenity-name">Chef Service</div>
+        <div class="amenity-desc">In-house chef available for dinner experiences on request.</div>
+      </div>
+      <div class="amenity-card" onclick="pushEvent('amenity_click',{amenity:'Spa & Wellness'})">
+        <div class="amenity-icon">🧖</div>
+        <div class="amenity-name">Spa & Wellness</div>
+        <div class="amenity-desc">Massage, sauna, and wellness treatments at your door.</div>
+      </div>
+      <div class="amenity-card" onclick="pushEvent('amenity_click',{amenity:'Concierge'})">
+        <div class="amenity-icon">🛎️</div>
+        <div class="amenity-name">24/7 Concierge</div>
+        <div class="amenity-desc">Round-the-clock support for activities, transport, and requests.</div>
+      </div>
+      <div class="amenity-card" onclick="pushEvent('amenity_click',{amenity:'Pet Friendly'})">
+        <div class="amenity-icon">🐾</div>
+        <div class="amenity-name">Pet Friendly</div>
+        <div class="amenity-desc">Selected properties welcome four-legged guests.</div>
+      </div>
+      <div class="amenity-card" onclick="pushEvent('amenity_click',{amenity:'Private Transfer'})">
+        <div class="amenity-icon">🚁</div>
+        <div class="amenity-name">Private Transfer</div>
+        <div class="amenity-desc">Helicopter and car transfers arranged on request.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ── NEWSLETTER ── -->
+<section id="newsletter">
+  <div class="container">
+    <p class="section-label" style="color:rgba(255,255,255,0.7)">Stay Inspired</p>
+    <h2 class="section-title">New properties, exclusive deals</h2>
+    <p>Join 12,000+ travellers who get first access to our newest retreats.</p>
+    <div class="newsletter-form">
+      <input type="email" id="nl-email" placeholder="your@email.com" onfocus="pushEvent('newsletter_interact',{action:'focus'})">
+      <button class="btn" onclick="handleNewsletter()">Subscribe</button>
+    </div>
+  </div>
+</section>
+
+<!-- ── CONTACT ── -->
+<section id="contact">
+  <div class="container contact-inner">
+    <div>
+      <p class="section-label">Get In Touch</p>
+      <h2 class="section-title">We'd love to hear from you</h2>
+      <p class="section-sub">Questions about a property? Custom group bookings? Our team is here to help.</p>
+      <div class="contact-actions">
+        <button class="btn btn-primary"
+          onclick="pushEvent('contact_click',{method:'Phone'});showToast('📞 Calling +1 800 HORIZON…')">
+          📞 Call Us
+        </button>
+        <button class="btn btn-secondary"
+          onclick="pushEvent('contact_click',{method:'Email'});showToast('📧 Opening email…')">
+          ✉️ Email Us
+        </button>
+        <button class="btn btn-ghost"
+          onclick="pushEvent('contact_click',{method:'Live Chat'});showToast('💬 Starting live chat…')">
+          💬 Live Chat
+        </button>
+        <button class="btn btn-secondary"
+          onclick="pushEvent('contact_click',{method:'WhatsApp'});showToast('📱 Opening WhatsApp…')">
+          📱 WhatsApp
+        </button>
+      </div>
+    </div>
+    <div>
+      <div class="contact-info-items">
+        <div class="contact-info-item">
+          <div class="ci-icon">📍</div>
+          <div>
+            <div class="ci-label">Headquarters</div>
+            <div class="ci-value">123 Sunset Blvd, Suite 800<br>Los Angeles, CA 90001</div>
+          </div>
+        </div>
+        <div class="contact-info-item">
+          <div class="ci-icon">⏰</div>
+          <div>
+            <div class="ci-label">Hours</div>
+            <div class="ci-value">Mon–Fri: 8am – 8pm PST<br>Weekends: 9am – 6pm PST</div>
+          </div>
+        </div>
+        <div class="contact-info-item">
+          <div class="ci-icon">🌐</div>
+          <div>
+            <div class="ci-label">Social</div>
+            <div class="ci-value">
+              <a href="#" onclick="pushEvent('social_click',{platform:'Instagram'})" style="color:var(--rust);text-decoration:none">Instagram</a> ·
+              <a href="#" onclick="pushEvent('social_click',{platform:'Facebook'})" style="color:var(--rust);text-decoration:none">Facebook</a> ·
+              <a href="#" onclick="pushEvent('social_click',{platform:'Pinterest'})" style="color:var(--rust);text-decoration:none">Pinterest</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ── FOOTER ── -->
+<footer>
+  <strong>HorizonStays</strong> — A fictional practice website for GTM & GA4 learning.<br>
+  All events are pushed to <code>window.dataLayer</code>. Open the debug panel (bottom-right) to watch them fire.<br><br>
+  <small style="opacity:0.5">© 2025 HorizonStays · Practice Site · Not a real business</small>
+</footer>
+
+<!-- ── GTM DEBUG PANEL ── -->
+<div id="gtm-debug">
+  <div id="gtm-debug-header" onclick="toggleDebug()">
+    <span>📊 dataLayer Events</span>
+    <span id="debug-toggle">▼</span>
+  </div>
+  <div id="gtm-debug-body">
+    <p style="color:#6a8a6a;font-size:0.7rem">Interact with the page to see events fire here…</p>
+  </div>
+</div>
+
+<!-- ── TOAST ── -->
+<div id="toast"></div>
+
+<script>
+  // ─── dataLayer init ───────────────────────────────────────
+  window.dataLayer = window.dataLayer || [];
+
+  // ─── Push event helper ────────────────────────────────────
+  function pushEvent(eventName, params = {}) {
+    const payload = { event: eventName, timestamp: new Date().toISOString(), ...params };
+    window.dataLayer.push(payload);
+    logDebug(eventName, params);
+  }
+
+  // ─── Debug panel ──────────────────────────────────────────
+  let debugOpen = true;
+  const debugBody = document.getElementById('gtm-debug-body');
+
+  function logDebug(name, params) {
+    const entry = document.createElement('div');
+    entry.className = 'dl-event';
+    const details = Object.entries(params).map(([k,v]) => `${k}: ${v}`).join(' · ');
+    entry.innerHTML = `<div class="ev-name"><span class="gtm-badge">event</span> ${name}</div>
+      ${details ? `<div class="ev-detail">${details}</div>` : ''}`;
+    if (debugBody.querySelector('p')) debugBody.innerHTML = '';
+    debugBody.prepend(entry);
+  }
+
+  function toggleDebug() {
+    debugOpen = !debugOpen;
+    debugBody.style.display = debugOpen ? 'block' : 'none';
+    document.getElementById('debug-toggle').textContent = debugOpen ? '▼' : '▶';
+  }
+
+  // ─── Scroll helper ────────────────────────────────────────
+  function scrollTo(id) {
+    document.getElementById(id).scrollIntoView({ behavior: 'smooth' });
+  }
+
+  // ─── Toast helper ─────────────────────────────────────────
+  function showToast(msg) {
+    const t = document.getElementById('toast');
+    t.textContent = msg;
+    t.classList.add('show');
+    setTimeout(() => t.classList.remove('show'), 3000);
+  }
+
+  // ─── Booking submit ───────────────────────────────────────
+  function handleBookingSubmit(e) {
+    e.preventDefault();
+    const property = document.getElementById('b-property').value;
+    const checkin  = document.getElementById('b-checkin').value;
+    const checkout = document.getElementById('b-checkout').value;
+    const guests   = document.getElementById('b-guests').value;
+    const email    = document.getElementById('b-email').value;
+
+    pushEvent('booking_submission', {
+      property, check_in: checkin, check_out: checkout,
+      guests, email_provided: !!email
+    });
+    showToast('✅ Booking submitted! (check the debug panel)');
+  }
+
+  // ─── Newsletter ───────────────────────────────────────────
+  function handleNewsletter() {
+    const email = document.getElementById('nl-email').value;
+    pushEvent('newsletter_signup', { email_provided: !!email });
+    showToast('📬 You\'re subscribed! (check the debug panel)');
+  }
+
+  // ─── Scroll depth tracking ────────────────────────────────
+  const depths = [25, 50, 75, 100];
+  const fired = new Set();
+  window.addEventListener('scroll', () => {
+    const pct = Math.round((window.scrollY / (document.body.scrollHeight - window.innerHeight)) * 100);
+    depths.forEach(d => {
+      if (pct >= d && !fired.has(d)) {
+        fired.add(d);
+        pushEvent('scroll_depth', { depth: d + '%' });
+      }
+    });
+  });
+
+  // ─── Page view on load ────────────────────────────────────
+  window.addEventListener('load', () => {
+    pushEvent('page_view', { page: 'Home', title: 'HorizonStays' });
+  });
+
+  // ─── Time on page ─────────────────────────────────────────
+  [30, 60, 120].forEach(sec => {
+    setTimeout(() => pushEvent('time_on_page', { seconds: sec }), sec * 1000);
+  });
+</script>
+</body>
+</html>
